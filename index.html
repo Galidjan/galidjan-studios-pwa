@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galidjan Studios</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --fg: #F5F5F5;
+      --gold: #C6A15B;
+      --muted: #9AA0A6;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 32px;
+    }
+    h1 {
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+    .card {
+      border: 1px solid #1F1F1F;
+      background: #111;
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 520px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    p { color: var(--muted); margin: 8px 0 18px; }
+    button {
+      background: var(--gold);
+      color: #0A0A0A;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer { opacity: 0.65; margin-top: 18px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">PWA • Installable</div>
+      <h1>Galidjan Studios</h1>
+      <p>Welcome. This is the live PWA shell. Add me to your home screen for a full-screen, app-like experience.</p>
+      <button id="installBtn" hidden>Install App</button>
+      <footer>© Galidjan Studios</footer>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js');
+      });
+    }
+
+    // Optional "Install" button prompt on Android/desktop Chrome
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      installBtn.hidden = true;
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
