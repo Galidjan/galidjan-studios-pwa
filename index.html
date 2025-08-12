@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galidjan Studios</title>
   <meta name="theme-color" content="#0A0A0A">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="manifest.json"
+  navigator.serviceWorker.register('/service-worker.js'); type="image/png">
   <style>
     :root {
       --bg: #0A0A0A;
@@ -78,7 +78,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/service-worker.js');
+        navigator.serviceWorker.register('service-worker.js');
       });
     }
 
